@@ -1,5 +1,69 @@
 {
   "name": "agent-starcraft",
-  "version": "0.3.1",
-  "description": "Local StarCraft Terran and Protoss sound notifications and controls for Gemini CLI"
+  "version": "0.4.0",
+  "description": "Local StarCraft Terran and Protoss sound notifications and controls for Gemini CLI",
+  "settings": [
+    {
+      "name": "Faction",
+      "description": "Race: terran, protoss, both, or random. Leave blank for terran. A faction saved with agent-starcraft faction takes precedence.",
+      "envVar": "AGENT_STARCRAFT_DEFAULT_FACTION"
+    },
+    {
+      "name": "Preset",
+      "description": "default or attention (only cues that need you). Leave blank for default. A saved preset takes precedence.",
+      "envVar": "AGENT_STARCRAFT_DEFAULT_PRESET"
+    }
+  ],
+  "themes": [
+    {
+      "name": "StarCraft Terran",
+      "type": "custom",
+      "background": {
+        "primary": "#0e1216"
+      },
+      "text": {
+        "primary": "#e1e8ee",
+        "secondary": "#9eabb7",
+        "link": "#ffc23d",
+        "accent": "#f2a900"
+      },
+      "status": {
+        "success": "#46e07a",
+        "warning": "#ffc23d",
+        "error": "#ff5a47"
+      },
+      "border": {
+        "default": "#3a4652"
+      },
+      "ui": {
+        "comment": "#9eabb7",
+        "symbol": "#ffc23d"
+      }
+    },
+    {
+      "name": "StarCraft Protoss",
+      "type": "custom",
+      "background": {
+        "primary": "#0a0f22"
+      },
+      "text": {
+        "primary": "#e8edff",
+        "secondary": "#a2acd0",
+        "link": "#7fdcff",
+        "accent": "#4fd3ff"
+      },
+      "status": {
+        "success": "#46e07a",
+        "warning": "#f0cf7e",
+        "error": "#ff6680"
+      },
+      "border": {
+        "default": "#2f3d6e"
+      },
+      "ui": {
+        "comment": "#a2acd0",
+        "symbol": "#f0cf7e"
+      }
+    }
+  ]
 }

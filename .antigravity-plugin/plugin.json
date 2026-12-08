@@ -1,0 +1,29 @@
+{
+  "name": "starcraft",
+  "displayName": "Agent StarCraft",
+  "description": "StarCraft sound notifications for coding agents with a Terran/Protoss toggle, plus native SCV and Probe Codex pets: Job's finished!",
+  "version": "0.4.0",
+  "logo": "assets/previews/icon.png",
+  "author": {
+    "name": "Michael J. Mitchell",
+    "email": "michael@mitchtech.net",
+    "url": "https://github.com/mitchtech"
+  },
+  "homepage": "https://mitchtech.github.io/agent-starcraft/",
+  "repository": "https://github.com/mitchtech/agent-starcraft",
+  "license": "MIT",
+  "keywords": [
+    "audio",
+    "notifications",
+    "coding-agents",
+    "starcraft",
+    "terran",
+    "protoss",
+    "scv",
+    "probe",
+    "pet",
+    "custom-pet",
+    "codex-pet",
+    "companion"
+  ]
+}

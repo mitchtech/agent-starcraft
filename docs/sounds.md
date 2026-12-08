@@ -26,6 +26,12 @@ sources and processing are in the [audio notice](../audio/NOTICE.md).
 | `tool_failed` | SCV "I can't build there.", "I can't build it. Something's in the way." | The Probe's error chirp | A command that could not run. Off by default. |
 | `subagent_started` | Marine "You want a piece of me, boy?", Ghost "Somebody call for an exterminator?", Siege Tank "Ready to roll out!" | Dragoon "I have returned.", Dark Templar "Adun Toridas.", High Templar "Khassar de Templari." | A subagent is a new unit joining the fight. Off by default. |
 | `session_ended` | The SCV's death | The Probe's death | Off by default. |
+| `agent_completed` | SCV "Job's finished." | Advisor "Research complete." | A background session finished, the same report as your own turn. |
+| `quota_resumed` | SCV "SCV good to go, sir." | Dragoon "I have returned." | The usage limit reset and the paused task picked up again. |
+| `permission_denied` | SCV "I can't build there." | The Probe's error chirp | Auto mode refused the order. The same lines as `tool_failed`, which is off by default. |
+| `task_completed` | Adjutant "Upgrade complete." | Advisor "Upgrade complete." | A task checked off, like an upgrade finishing. Off by default; task lists move fast. |
+| `teammate_idle` | SCV "Reporting for duty." | Dark Templar "I'm waiting." | An idle agent-team teammate waiting for orders. Off by default. |
+| `interrupted` | Adjutant "Landing sequence interrupted." | High Templar "I find your lack of control disturbing." | You stopped the turn mid-flight. Off by default. |
 | Easter egg | "Nuclear missile ready.", "That's the stuff.", "In the pipe, five by five." | "En Taro Adun!", "Power overwhelming." | Famous lines that fit no event, played rarely in place of a routine cue. |
 
 ## Alternatives that fit

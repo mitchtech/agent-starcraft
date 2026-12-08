@@ -1,0 +1,13 @@
+{
+  "name": "StarCraft Terran",
+  "base": "dark",
+  "overrides": {
+    "claude": "#f2a900",
+    "permission": "#ffc23d",
+    "suggestion": "#ffc23d",
+    "success": "#46e07a",
+    "warning": "#ffc23d",
+    "error": "#ff5a47",
+    "promptBorder": "#3a4652"
+  }
+}
