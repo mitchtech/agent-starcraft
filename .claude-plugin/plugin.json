@@ -1,6 +1,7 @@
 {
   "name": "starcraft",
-  "version": "0.3.1",
+  "displayName": "Agent StarCraft",
+  "version": "0.4.0",
   "description": "StarCraft sound notifications for coding agents with a Terran/Protoss toggle, plus native SCV and Probe Codex pets: Job's finished!",
   "icon": "./assets/previews/icon.png",
   "author": {
@@ -11,5 +12,29 @@
   "homepage": "https://mitchtech.github.io/agent-starcraft/",
   "repository": "https://github.com/mitchtech/agent-starcraft",
   "license": "MIT",
-  "hooks": "./hooks/claude.json"
+  "hooks": "./hooks/claude.json",
+  "userConfig": {
+    "faction": {
+      "type": "string",
+      "title": "Faction",
+      "description": "Which race speaks: terran, protoss, both, or random (one race per session). A faction saved with agent-starcraft faction takes precedence.",
+      "options": [
+        "terran",
+        "protoss",
+        "both",
+        "random"
+      ],
+      "default": "terran"
+    },
+    "preset": {
+      "type": "string",
+      "title": "Sound preset",
+      "description": "default plays the standard cues; attention keeps only the cues that need you (approvals, questions, idle, background completion, and the minerals, gas, and supply alarms). A preset saved with agent-starcraft preset takes precedence.",
+      "options": [
+        "default",
+        "attention"
+      ],
+      "default": "default"
+    }
+  }
 }

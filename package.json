@@ -1,6 +1,6 @@
 {
   "name": "agent-starcraft",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "StarCraft sound notifications for coding agents with a Terran/Protoss toggle, plus native SCV and Probe Codex pets: Job's finished!",
   "type": "module",
   "bin": {
@@ -24,8 +24,11 @@
     "pets",
     "plugin.json",
     ".claude-plugin",
+    ".antigravity-plugin",
     ".agents/plugins",
     "hooks",
+    "themes",
+    "hooks.json",
     "docs",
     "CHANGELOG.md",
     "assets/previews/icon.png",
@@ -76,6 +79,7 @@
     "codex-pet",
     "custom-pets",
     "pet",
-    "sprite-animation"
+    "sprite-animation",
+    "antigravity"
   ]
 }

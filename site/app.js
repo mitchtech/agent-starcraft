@@ -191,6 +191,7 @@ const MOODS = {
   ready_for_input: 'waving', turn_completed: 'jumping', out_of_minerals: 'failure', minerals_low: 'review', out_of_gas: 'failure',
   supply_blocked: 'review', error: 'failure', tool_failed: 'failure', subagent_started: 'moving-right', context_compacting: 'review',
   session_ended: 'moving-left', 'easter-egg': 'jumping',
+  agent_completed: 'jumping', quota_resumed: 'waving', permission_denied: 'failure', task_completed: 'review', teammate_idle: 'waving', interrupted: 'failure',
 };
 const mood = event => (event.includes('destructive') ? 'failure' : MOODS[event.split(' ')[0]] || 'idle');
 

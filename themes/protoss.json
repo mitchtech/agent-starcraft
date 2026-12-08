@@ -1,0 +1,13 @@
+{
+  "name": "StarCraft Protoss",
+  "base": "dark",
+  "overrides": {
+    "claude": "#4fd3ff",
+    "permission": "#f0cf7e",
+    "suggestion": "#7fdcff",
+    "success": "#46e07a",
+    "warning": "#f0cf7e",
+    "error": "#ff6680",
+    "promptBorder": "#2f3d6e"
+  }
+}

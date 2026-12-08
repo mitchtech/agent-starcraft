@@ -1,0 +1,5 @@
+interface:
+  display_name: "StarCraft Control"
+  short_description: "Inspect, mute, and switch races for Agent StarCraft sounds"
+  brand_color: "#F2A900"
+  default_prompt: "Show my Agent StarCraft sound status"

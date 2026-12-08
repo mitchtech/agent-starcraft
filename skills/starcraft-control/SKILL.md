@@ -13,6 +13,9 @@ description: >-
   "enable tool failure sounds", "enable compaction sounds", "turn on session end sounds",
   "mineral alarm", "not enough minerals sound", "set a mineral budget", "supply meter",
   "statusline mineral meter", "construct additional pylons", "supply depots required",
+  "background agent sounds", "turn off agent completed", "usage resumed sound",
+  "permission denied sound", "auto mode denied", "task completed sounds",
+  "teammate idle sounds", "interrupt sound",
   "nuclear launch detected", "preview an SCV sound", "play nuclear launch detected",
   or asks to inspect or adjust Agent StarCraft notifications.
   DO NOT TRIGGER when: the user wants operating system volume controls, unrelated
@@ -54,6 +57,12 @@ into the corresponding event:
 | Subagents starting ("You want a piece of me, boy?") | `subagent_started` |
 | Compaction ("The merging is complete") | `context_compacting` |
 | Session end | `session_ended` |
+| Background session finished (Claude Code agent view) | `agent_completed` |
+| Usage limit reset and the paused task resumed | `quota_resumed` |
+| Auto mode denied a tool call | `permission_denied` |
+| Task list item completed | `task_completed` |
+| Agent-team teammate idle | `teammate_idle` |
+| Interrupted turn (Codex) or canceled run (Antigravity) | `interrupted` |
 | Rare lines ("Power overwhelming", "In the pipe, five by five") | `easter-egg` |
 
 Terran is the SCV, marine, battlecruiser, and adjutant; Protoss is the zealot,
@@ -74,6 +83,12 @@ troubleshooting do not imply muting, unmuting, switching factions, applying a
 preset, or playing audio. Always specify an event or explicit `all`. Global
 mute/unmute preserves event preferences. Presets change event enablement and
 preserve clips, faction, and global mute.
+
+Claude Code and Gemini CLI can also set a faction and preset at install time.
+Those are defaults: a saved `faction` or `preset` wins, and `status` shows both.
+To change the install-time choice itself, point the user to
+`/plugin configure starcraft@agent-starcraft` (Claude Code) or
+`gemini extensions config agent-starcraft` (Gemini CLI).
 
 Changes persist outside plugin caches and take effect on the next hook. Report
 the resulting status. If `AGENT_STARCRAFT_MUTE` overrides the saved preference, explain

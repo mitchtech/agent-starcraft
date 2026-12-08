@@ -53,8 +53,8 @@
 </table>
 
 StarCraft sound notifications for coding agents, with a **Terran/Protoss**
-toggle. Native sound integrations for **Claude Code**, **Codex**, and **Gemini
-CLI**, plus a small event interface for other agents and scripts. One shared
+toggle. Native sound integrations for **Claude Code**, **Codex**, **Gemini
+CLI**, and **Antigravity CLI**, plus a small event interface for other agents and scripts. One shared
 player supports macOS, Linux, and Windows.
 
 Agent StarCraft plays 81 original *StarCraft* and *Brood War* voice lines on
@@ -117,7 +117,11 @@ claude plugin install starcraft@agent-starcraft
 ```
 
 Inside a Claude Code session, the same steps are `/plugin marketplace add` and
-`/plugin install`.
+`/plugin install`. Installing from `/plugin` asks for a faction and a sound preset;
+change them later with `/plugin configure starcraft@agent-starcraft`. The
+`claude plugin install` command does not prompt; add `--config faction=protoss` to
+choose. These choices need Claude Code 2.1.271 or newer. The plugin also adds
+the **StarCraft Terran** and **StarCraft Protoss** color themes to `/theme`.
 
 ### Codex
 
@@ -148,7 +152,20 @@ gemini extensions link ./dist/gemini
 The repository root is for shared sources and discovery; Gemini's executable
 hook file is included in the generated extension, not the source root. Install
 published release assets rather than linking the repository root or a raw Git
-branch. See [Gemini integration](docs/gemini.md).
+branch. Installation asks for optional faction and preset settings, and the
+extension adds the **StarCraft Terran** and **StarCraft Protoss** themes to `/theme`.
+See [Gemini integration](docs/gemini.md).
+
+### Antigravity CLI
+
+```bash
+agy plugin install https://github.com/mitchtech/agent-starcraft
+```
+
+Antigravity CLI (`agy`) has no permission or notification hook, so it gets
+session start, "Job's finished.", and, when enabled, the error and
+interruption cues; the gas alarm plays when a run exceeds its token budget. Approval and question alerts are not available there. See
+[Antigravity integration](docs/antigravity.md).
 
 ### Running alongside the sibling plugins
 
@@ -256,6 +273,12 @@ explain why each line was chosen and which alternatives fit.
 | `subagent_started` | A subagent starts work | "You want a piece of me, boy?" "Somebody call for an exterminator?" "Ready to roll out!" / "I have returned." "Adun Toridas." "Khassar de Templari." | Off |
 | `context_compacting` | Context is about to be compacted | "Abandoning auxiliary structure." / "The merging is complete." | Off |
 | `session_ended` | A session ends | (SCV destroyed) / (probe destroyed) | Off |
+| `agent_completed` | A Claude Code background session finishes | "Job's finished." / "Research complete." | On for Claude |
+| `quota_resumed` | Claude Code resumes a task paused by a usage limit | "SCV good to go, sir." / "I have returned." | On for Claude |
+| `permission_denied` | Claude Code's auto mode denies a tool call | "I can't build there." / (probe error chirp) | On for Claude |
+| `task_completed` | An agent marks a task done | "Upgrade complete." / "Upgrade complete." | Off |
+| `teammate_idle` | An agent-team teammate goes idle | "Reporting for duty." / "I'm waiting." | Off |
+| `interrupted` | You interrupt a Codex turn or cancel an Antigravity run | "Landing sequence interrupted." / "I find your lack of control disturbing." | Off |
 | Easter egg |  | "Nuclear missile ready." "That's the stuff." "In the pipe, five by five." / "En Taro Adun!" "Power overwhelming." | 2% of session, prompt, ready, and completion cues |
 
 `turn_completed` is on by default, as in Agent Warcraft: "Job's finished." is the
@@ -348,10 +371,11 @@ agent-starcraft config --effective
 Changes persist immediately and apply to the next hook, without restarting.
 Global mute/unmute preserves individual event preferences.
 
-- The **attention** preset keeps the approval, question, ready, and resource
-  alarms (`out_of_minerals`, `minerals_low`, `out_of_gas`, `supply_blocked`). It
-  turns off session, prompt, annoyed, completion, error, tool-failure, subagent,
-  compaction, and session-end cues.
+- The **attention** preset keeps the approval, question, ready, background
+  completion, and resource cues (`out_of_minerals`, `minerals_low`, `out_of_gas`,
+  `supply_blocked`, `agent_completed`, `quota_resumed`). It turns off session,
+  prompt, annoyed, completion, error, tool-failure, subagent, compaction,
+  permission-denied, task, teammate, interruption, and session-end cues.
 - The **default** preset restores event enablement. It leaves your custom
   clips, faction, audio directory, easter-egg setting, and global mute
   preference unchanged.
@@ -416,8 +440,16 @@ writing anything.
 | `AGENT_STARCRAFT_CONFIG` | Explicit configuration file path |
 | `AGENT_STARCRAFT_AUDIO_DIR` | Overrides the audio directory |
 | `AGENT_STARCRAFT_STATE_DIR` | Overrides the local playback state directory |
+| `AGENT_STARCRAFT_DEFAULT_FACTION` | Install-time faction, below saved preferences (Gemini CLI setting) |
+| `AGENT_STARCRAFT_DEFAULT_PRESET` | Install-time preset, below saved preferences (Gemini CLI setting) |
 
 Configure environment variables before starting the agent.
+
+Install-time choices (Claude Code `userConfig`, exported as
+`CLAUDE_PLUGIN_OPTION_FACTION` and `CLAUDE_PLUGIN_OPTION_PRESET`, or Gemini CLI extension settings) replace the built-in defaults.
+A choice saved with `agent-starcraft faction` or `agent-starcraft preset` takes precedence over them, and `agent-starcraft status`
+shows both. The status line command runs outside the plugin
+and sees only saved preferences, so its meter alarms use the saved faction.
 
 Repeats and overlaps are handled like this:
 
